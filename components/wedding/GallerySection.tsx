@@ -1,65 +1,154 @@
-'use client'
+"use client";
 
-import { motion, AnimatePresence } from 'framer-motion'
-import { useState } from 'react'
-import { X, ChevronLeft, ChevronRight, Heart, Camera } from 'lucide-react'
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { X, ChevronLeft, ChevronRight, Heart, Camera } from "lucide-react";
 
 const galleryImages = [
-  { id: 1, category: 'couple', title: 'First Date', placeholder: 'Couple at sunset' },
-  { id: 2, category: 'engagement', title: 'The Proposal', placeholder: 'Engagement moment' },
-  { id: 3, category: 'couple', title: 'Temple Visit', placeholder: 'At the temple' },
-  { id: 4, category: 'family', title: 'With Family', placeholder: 'Family gathering' },
-  { id: 5, category: 'engagement', title: 'Ring Ceremony', placeholder: 'Ring exchange' },
-  { id: 6, category: 'couple', title: 'Festival Joy', placeholder: 'Celebrating together' },
-  { id: 7, category: 'family', title: 'Blessings', placeholder: 'Family blessings' },
-  { id: 8, category: 'engagement', title: 'Happy Together', placeholder: 'Smiling couple' },
-]
+  {
+    id: 1,
+    category: "couple",
+    title: "First Date",
+    placeholder: "Couple at sunset",
+  },
+  {
+    id: 2,
+    category: "engagement",
+    title: "The Proposal",
+    placeholder: "Engagement moment",
+  },
+  {
+    id: 3,
+    category: "couple",
+    title: "Temple Visit",
+    placeholder: "At the temple",
+  },
+  {
+    id: 4,
+    category: "family",
+    title: "With Family",
+    placeholder: "Family gathering",
+  },
+  {
+    id: 5,
+    category: "engagement",
+    title: "Ring Ceremony",
+    placeholder: "Ring exchange",
+  },
+  {
+    id: 6,
+    category: "couple",
+    title: "Festival Joy",
+    placeholder: "Celebrating together",
+  },
+  {
+    id: 7,
+    category: "family",
+    title: "Blessings",
+    placeholder: "Family blessings",
+  },
+  {
+    id: 8,
+    category: "engagement",
+    title: "Happy Together",
+    placeholder: "Smiling couple",
+  },
+];
 
 const categories = [
-  { id: 'all', name: 'All Photos' },
-  { id: 'couple', name: 'Our Moments' },
-  { id: 'engagement', name: 'Engagement' },
-  { id: 'family', name: 'Family' },
-]
+  { id: "all", name: "All Photos" },
+  { id: "couple", name: "Our Moments" },
+  { id: "engagement", name: "Engagement" },
+  { id: "family", name: "Family" },
+];
 
 export function GallerySection() {
-  const [activeCategory, setActiveCategory] = useState('all')
-  const [selectedImage, setSelectedImage] = useState<number | null>(null)
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [selectedImage, setSelectedImage] = useState<number | null>(null);
 
   const filteredImages =
-    activeCategory === 'all'
+    activeCategory === "all"
       ? galleryImages
-      : galleryImages.filter((img) => img.category === activeCategory)
+      : galleryImages.filter((img) => img.category === activeCategory);
 
-  const currentImageIndex = selectedImage !== null
-    ? filteredImages.findIndex((img) => img.id === selectedImage)
-    : -1
+  const currentImageIndex =
+    selectedImage !== null
+      ? filteredImages.findIndex((img) => img.id === selectedImage)
+      : -1;
 
-  const navigateImage = (direction: 'prev' | 'next') => {
-    if (currentImageIndex === -1) return
+  const navigateImage = (direction: "prev" | "next") => {
+    if (currentImageIndex === -1) return;
     const newIndex =
-      direction === 'prev'
-        ? (currentImageIndex - 1 + filteredImages.length) % filteredImages.length
-        : (currentImageIndex + 1) % filteredImages.length
-    setSelectedImage(filteredImages[newIndex].id)
-  }
+      direction === "prev"
+        ? (currentImageIndex - 1 + filteredImages.length) %
+          filteredImages.length
+        : (currentImageIndex + 1) % filteredImages.length;
+    setSelectedImage(filteredImages[newIndex].id);
+  };
 
   return (
-    <section id="gallery" className="py-20 sm:py-32 bg-maroon relative overflow-hidden">
+    <section
+      id="gallery"
+      className="py-20 sm:py-32 bg-maroon relative overflow-hidden"
+    >
       {/* Background decorations */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-20 left-10 w-32 h-32">
-          <svg viewBox="0 0 100 100" fill="none" className="w-full h-full text-gold">
-            <circle cx="50" cy="50" r="45" stroke="currentColor" strokeWidth="0.5" />
-            <circle cx="50" cy="50" r="35" stroke="currentColor" strokeWidth="0.5" />
-            <circle cx="50" cy="50" r="25" stroke="currentColor" strokeWidth="0.5" />
+          <svg
+            viewBox="0 0 100 100"
+            fill="none"
+            className="w-full h-full text-gold"
+          >
+            <circle
+              cx="50"
+              cy="50"
+              r="45"
+              stroke="currentColor"
+              strokeWidth="0.5"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r="35"
+              stroke="currentColor"
+              strokeWidth="0.5"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r="25"
+              stroke="currentColor"
+              strokeWidth="0.5"
+            />
           </svg>
         </div>
         <div className="absolute bottom-20 right-10 w-40 h-40">
-          <svg viewBox="0 0 100 100" fill="none" className="w-full h-full text-gold">
-            <circle cx="50" cy="50" r="45" stroke="currentColor" strokeWidth="0.5" />
-            <circle cx="50" cy="50" r="35" stroke="currentColor" strokeWidth="0.5" />
-            <circle cx="50" cy="50" r="25" stroke="currentColor" strokeWidth="0.5" />
+          <svg
+            viewBox="0 0 100 100"
+            fill="none"
+            className="w-full h-full text-gold"
+          >
+            <circle
+              cx="50"
+              cy="50"
+              r="45"
+              stroke="currentColor"
+              strokeWidth="0.5"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r="35"
+              stroke="currentColor"
+              strokeWidth="0.5"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r="25"
+              stroke="currentColor"
+              strokeWidth="0.5"
+            />
           </svg>
         </div>
       </div>
@@ -73,7 +162,9 @@ export function GallerySection() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <p className="text-gold text-sm tracking-[0.3em] uppercase mb-4">Memories</p>
+          <p className="text-gold text-sm tracking-[0.3em] uppercase mb-4">
+            Memories
+          </p>
           <h2 className="font-[var(--font-display)] text-4xl sm:text-6xl text-ivory mb-4">
             Our Gallery
           </h2>
@@ -98,8 +189,8 @@ export function GallerySection() {
               onClick={() => setActiveCategory(category.id)}
               className={`px-4 sm:px-6 py-2 rounded-full text-sm font-medium transition-all ${
                 activeCategory === category.id
-                  ? 'bg-gold text-maroon'
-                  : 'bg-ivory/10 text-ivory hover:bg-ivory/20'
+                  ? "bg-gold text-maroon"
+                  : "bg-ivory/10 text-ivory hover:bg-ivory/20"
               }`}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -131,7 +222,9 @@ export function GallerySection() {
                 <div className="absolute inset-0 bg-gradient-to-br from-maroon-light/80 to-gold/30 flex items-center justify-center">
                   <div className="text-center">
                     <Heart className="w-8 h-8 text-ivory/40 mx-auto mb-2" />
-                    <p className="text-ivory/60 text-xs px-2">{image.placeholder}</p>
+                    <p className="text-ivory/60 text-xs px-2">
+                      {image.placeholder}
+                    </p>
                   </div>
                 </div>
 
@@ -140,7 +233,9 @@ export function GallerySection() {
 
                 {/* Title on hover */}
                 <div className="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                  <p className="text-ivory text-sm font-medium">{image.title}</p>
+                  <p className="text-ivory text-sm font-medium">
+                    {image.title}
+                  </p>
                 </div>
 
                 {/* Decorative corner */}
@@ -174,8 +269,8 @@ export function GallerySection() {
             <button
               className="absolute left-4 p-2 text-ivory hover:text-gold transition-colors z-10"
               onClick={(e) => {
-                e.stopPropagation()
-                navigateImage('prev')
+                e.stopPropagation();
+                navigateImage("prev");
               }}
             >
               <ChevronLeft className="w-10 h-10" />
@@ -183,8 +278,8 @@ export function GallerySection() {
             <button
               className="absolute right-4 p-2 text-ivory hover:text-gold transition-colors z-10"
               onClick={(e) => {
-                e.stopPropagation()
-                navigateImage('next')
+                e.stopPropagation();
+                navigateImage("next");
               }}
             >
               <ChevronRight className="w-10 h-10" />
@@ -203,10 +298,16 @@ export function GallerySection() {
                 <div className="text-center">
                   <Heart className="w-16 h-16 text-ivory/40 mx-auto mb-4" />
                   <p className="text-ivory/60 text-lg">
-                    {filteredImages.find((img) => img.id === selectedImage)?.title}
+                    {
+                      filteredImages.find((img) => img.id === selectedImage)
+                        ?.title
+                    }
                   </p>
                   <p className="text-ivory/40 text-sm mt-2">
-                    {filteredImages.find((img) => img.id === selectedImage)?.placeholder}
+                    {
+                      filteredImages.find((img) => img.id === selectedImage)
+                        ?.placeholder
+                    }
                   </p>
                 </div>
               </div>
@@ -223,5 +324,5 @@ export function GallerySection() {
         )}
       </AnimatePresence>
     </section>
-  )
+  );
 }

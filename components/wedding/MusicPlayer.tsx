@@ -1,64 +1,66 @@
-'use client'
+"use client";
 
-import { motion, AnimatePresence } from 'framer-motion'
-import { useState, useRef, useEffect } from 'react'
-import { Volume2, VolumeX, Music } from 'lucide-react'
+import { motion, AnimatePresence } from "framer-motion";
+import { useState, useRef, useEffect } from "react";
+import { Volume2, VolumeX, Music } from "lucide-react";
 
 export function MusicPlayer() {
-  const [isPlaying, setIsPlaying] = useState(false)
-  const [showTooltip, setShowTooltip] = useState(true)
-  const [isLoaded, setIsLoaded] = useState(false)
-  const audioRef = useRef<HTMLAudioElement | null>(null)
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [showTooltip, setShowTooltip] = useState(true);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     // Create audio element with a royalty-free Indian classical music
-    audioRef.current = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3')
-    audioRef.current.loop = true
-    audioRef.current.volume = 0.3
-    audioRef.current.preload = 'auto'
+    audioRef.current = new Audio("./sadhai_bhari.m4a");
+    audioRef.current.loop = true;
+    audioRef.current.volume = 0.3;
+    audioRef.current.preload = "auto";
 
-    audioRef.current.addEventListener('canplaythrough', () => {
-      setIsLoaded(true)
-    })
+    audioRef.current.addEventListener("canplaythrough", () => {
+      setIsLoaded(true);
+    });
 
     // Hide tooltip after 5 seconds
-    const timer = setTimeout(() => setShowTooltip(false), 5000)
+    const timer = setTimeout(() => setShowTooltip(false), 5000);
 
     return () => {
-      clearTimeout(timer)
+      clearTimeout(timer);
       if (audioRef.current) {
-        audioRef.current.pause()
-        audioRef.current.src = ''
-        audioRef.current = null
+        audioRef.current.pause();
+        audioRef.current.src = "";
+        audioRef.current = null;
       }
-    }
-  }, [])
+    };
+  }, []);
 
   const togglePlay = async () => {
-    if (!audioRef.current) return
+    if (!audioRef.current) return;
 
     try {
       if (isPlaying) {
-        audioRef.current.pause()
-        setIsPlaying(false)
+        audioRef.current.pause();
+        setIsPlaying(false);
       } else {
         // Play audio
-        const playPromise = audioRef.current.play()
+        const playPromise = audioRef.current.play();
         if (playPromise !== undefined) {
-          playPromise.then(() => {
-            setIsPlaying(true)
-            setShowTooltip(false)
-          }).catch((error) => {
-            console.log('[v0] Audio playback failed:', error)
-            setIsPlaying(false)
-          })
+          playPromise
+            .then(() => {
+              setIsPlaying(true);
+              setShowTooltip(false);
+            })
+            .catch((error) => {
+              console.log("[v0] Audio playback failed:", error);
+              setIsPlaying(false);
+            });
         }
       }
     } catch (error) {
-      console.log('[v0] Audio error:', error)
-      setIsPlaying(false)
+      console.log("[v0] Audio error:", error);
+      setIsPlaying(false);
     }
-  }
+  };
 
   return (
     <div className="fixed bottom-6 right-6 z-40">
@@ -86,8 +88,8 @@ export function MusicPlayer() {
         onClick={togglePlay}
         className={`relative w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-colors cursor-pointer ${
           isPlaying
-            ? 'bg-maroon text-ivory'
-            : 'bg-ivory text-maroon hover:bg-cream'
+            ? "bg-maroon text-ivory"
+            : "bg-ivory text-maroon hover:bg-cream"
         }`}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
@@ -113,7 +115,9 @@ export function MusicPlayer() {
         {/* Icon */}
         <motion.div
           animate={isPlaying ? { rotate: [0, 360] } : { rotate: 0 }}
-          transition={isPlaying ? { duration: 3, repeat: Infinity, ease: 'linear' } : {}}
+          transition={
+            isPlaying ? { duration: 3, repeat: Infinity, ease: "linear" } : {}
+          }
         >
           {isPlaying ? (
             <Volume2 className="w-6 h-6" />
@@ -146,5 +150,5 @@ export function MusicPlayer() {
         )}
       </motion.button>
     </div>
-  )
+  );
 }

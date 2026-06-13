@@ -1,88 +1,100 @@
-'use client'
+"use client";
 
-import { motion, useInView } from 'framer-motion'
-import { useRef, useState } from 'react'
-import { Calendar, Clock, MapPin, Shirt, Plus, ExternalLink, Navigation, Sparkles } from 'lucide-react'
+import { motion, useInView } from "framer-motion";
+import { useRef, useState } from "react";
+import {
+  Calendar,
+  Clock,
+  MapPin,
+  Shirt,
+  Plus,
+  ExternalLink,
+  Navigation,
+  Sparkles,
+} from "lucide-react";
 
 const events = [
   {
-    id: 'haldi',
-    name: 'Haldi Ceremony',
-    nepaliName: 'हल्दी समारोह',
-    date: 'June 21, 2026',
-    time: '10:00 AM',
-    venue: 'Khatiwada Family Residence',
-    address: 'Lalitpur, Nepal',
-    dressCode: 'Yellow Traditional Attire',
+    id: "haldi",
+    name: "Haldi Ceremony",
+    nepaliName: "हल्दी समारोह",
+    date: "June 21, 2026",
+    time: "05:00 PM",
+    venue: "Khatiwada Family Residence",
+    address: "Chabahil-07, Kathmandu, Nepal",
+    dressCode: "Yellow Traditional Attire",
     description:
-      'Join us for the auspicious Haldi ceremony where turmeric paste is applied to the bride and groom for blessings of prosperity and protection.',
-    icon: '🌼',
-    gradient: 'from-amber-500 via-yellow-400 to-amber-500',
-    bgGradient: 'from-amber-100 via-yellow-50 to-amber-100',
-    accentColor: 'text-amber-700',
-    borderColor: 'border-amber-400',
+      "Join us for the auspicious Haldi ceremony where turmeric paste is applied to the bride for blessings of prosperity and protection.",
+    icon: "🌼",
+    gradient: "from-amber-500 via-yellow-400 to-amber-500",
+    bgGradient: "from-amber-100 via-yellow-50 to-amber-100",
+    accentColor: "text-amber-700",
+    borderColor: "border-amber-400",
   },
   {
-    id: 'mehendi',
-    name: 'Mehendi Night',
-    nepaliName: 'मेहन्दी रात',
-    date: 'June 21, 2026',
-    time: '5:00 PM',
-    venue: 'Khatiwada Family Residence',
-    address: 'Lalitpur, Nepal',
-    dressCode: 'Green & Gold Ethnic Wear',
+    id: "mehendi",
+    name: "Mehendi",
+    nepaliName: "मेहन्दी",
+    date: "June 21, 2026",
+    time: "07:00 PM",
+    venue: "Khatiwada Family Residence",
+    address: "Chabahil-07, Kathmandu, Nepal",
+    dressCode: "Green & Gold Ethnic Wear",
     description:
-      'An evening of intricate henna designs, music, and dance. Watch as beautiful mehendi adorns the bride\'s hands, symbolizing love and prosperity.',
-    icon: '🌿',
-    gradient: 'from-emerald-500 via-green-400 to-emerald-500',
-    bgGradient: 'from-emerald-100 via-green-50 to-emerald-100',
-    accentColor: 'text-emerald-700',
-    borderColor: 'border-emerald-400',
+      "An evening of intricate henna designs, music, and dance. Watch as beautiful mehendi adorns the bride's hands, symbolizing love and prosperity.",
+    icon: "🌿",
+    gradient: "from-emerald-500 via-green-400 to-emerald-500",
+    bgGradient: "from-emerald-100 via-green-50 to-emerald-100",
+    accentColor: "text-emerald-700",
+    borderColor: "border-emerald-400",
   },
   {
-    id: 'wedding',
-    name: 'Wedding Ceremony',
-    nepaliName: 'विवाह संस्कार',
-    date: 'June 23, 2026',
-    time: '10:00 AM',
-    venue: 'Himalayan Heritage Hall',
-    address: 'Kathmandu, Nepal',
-    coordinates: { lat: 27.7172, lng: 85.3240 },
-    dressCode: 'Traditional Red & Gold',
+    id: "wedding",
+    name: "Wedding Ceremony",
+    nepaliName: "विवाह संस्कार",
+    date: "June 23, 2026",
+    time: "11:00 AM",
+    venue: "Surya Events",
+    address: "Kathmandu, Nepal",
+    coordinates: { lat: 27.7341, lng: 85.3456 },
+    dressCode: "Elegant Formal / Ethnic",
     description:
-      'The sacred union ceremony featuring traditional Hindu Nepali rituals including the Saptapadi (seven sacred steps) and Sindoor ceremony.',
-    icon: '💒',
-    gradient: 'from-red-600 via-red-500 to-red-600',
-    bgGradient: 'from-red-100 via-rose-50 to-red-100',
-    accentColor: 'text-red-700',
-    borderColor: 'border-red-400',
+      "The sacred union ceremony featuring traditional Hindu Nepali rituals including the Saptapadi (seven sacred steps) and Sindoor ceremony.",
+    icon: "💒",
+    gradient: "from-red-600 via-red-500 to-red-600",
+    bgGradient: "from-red-100 via-rose-50 to-red-100",
+    accentColor: "text-red-700",
+    borderColor: "border-red-400",
   },
   {
-    id: 'reception',
-    name: 'Reception',
-    nepaliName: 'स्वागत समारोह',
-    date: 'June 23, 2026',
-    time: '6:00 PM',
-    venue: 'Himalayan Heritage Hall',
-    address: 'Kathmandu, Nepal',
-    coordinates: { lat: 27.7172, lng: 85.3240 },
-    dressCode: 'Elegant Formal / Ethnic',
+    id: "reception",
+    name: "Reception",
+    nepaliName: "स्वागत समारोह",
+    date: "June 24, 2026",
+    time: "05:00 PM",
+    venue: "Khanal Family Residence",
+    address: "Tanahun, Nepal",
+    coordinates: { lat: 28.0379, lng: 84.2307 },
+    dressCode: "Elegant Formal / Ethnic",
     description:
-      'An evening of celebration, fine dining, and dancing. Join us as we celebrate our union with family and friends.',
-    icon: '🎉',
-    gradient: 'from-amber-600 via-yellow-500 to-amber-600',
-    bgGradient: 'from-amber-100 via-orange-50 to-amber-100',
-    accentColor: 'text-amber-700',
-    borderColor: 'border-amber-400',
+      "An evening of celebration, fine dining, and dancing. Join us as we celebrate our union with family and friends.",
+    icon: "🎉",
+    gradient: "from-amber-600 via-yellow-500 to-amber-600",
+    bgGradient: "from-amber-100 via-orange-50 to-amber-100",
+    accentColor: "text-amber-700",
+    borderColor: "border-amber-400",
   },
-]
+];
 
 export function EventsSection() {
-  const [activeEvent, setActiveEvent] = useState('wedding')
-  const activeEventData = events.find(e => e.id === activeEvent) || events[2]
+  const [activeEvent, setActiveEvent] = useState("wedding");
+  const activeEventData = events.find((e) => e.id === activeEvent) || events[2];
 
   return (
-    <section id="events" className="py-20 sm:py-28 bg-gradient-to-b from-cream via-ivory to-cream relative overflow-hidden">
+    <section
+      id="events"
+      className="py-20 sm:py-28 bg-gradient-to-b from-cream via-ivory to-cream relative overflow-hidden"
+    >
       {/* Decorative background elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 left-0 w-72 h-72 bg-gold/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
@@ -90,11 +102,41 @@ export function EventsSection() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] opacity-[0.03]">
           <svg viewBox="0 0 400 400" className="w-full h-full text-gold">
             {[...Array(24)].map((_, i) => (
-              <line key={i} x1="200" y1="0" x2="200" y2="400" stroke="currentColor" strokeWidth="0.5" transform={`rotate(${i * 15} 200 200)`}/>
+              <line
+                key={i}
+                x1="200"
+                y1="0"
+                x2="200"
+                y2="400"
+                stroke="currentColor"
+                strokeWidth="0.5"
+                transform={`rotate(${i * 15} 200 200)`}
+              />
             ))}
-            <circle cx="200" cy="200" r="180" fill="none" stroke="currentColor" strokeWidth="0.5"/>
-            <circle cx="200" cy="200" r="120" fill="none" stroke="currentColor" strokeWidth="0.5"/>
-            <circle cx="200" cy="200" r="60" fill="none" stroke="currentColor" strokeWidth="0.5"/>
+            <circle
+              cx="200"
+              cy="200"
+              r="180"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="0.5"
+            />
+            <circle
+              cx="200"
+              cy="200"
+              r="120"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="0.5"
+            />
+            <circle
+              cx="200"
+              cy="200"
+              r="60"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="0.5"
+            />
           </svg>
         </div>
       </div>
@@ -118,7 +160,9 @@ export function EventsSection() {
             <Sparkles className="w-5 h-5 text-gold" />
             <div className="w-12 h-px bg-gradient-to-l from-transparent to-gold" />
           </motion.div>
-          <p className="font-[var(--font-heading)] text-gold text-xs sm:text-sm tracking-[0.3em] uppercase mb-3">Save The Dates</p>
+          <p className="font-[var(--font-heading)] text-gold text-xs sm:text-sm tracking-[0.3em] uppercase mb-3">
+            Save The Dates
+          </p>
           <h2 className="font-[var(--font-display)] text-5xl sm:text-6xl md:text-7xl text-maroon mb-4">
             Wedding Events
           </h2>
@@ -126,7 +170,8 @@ export function EventsSection() {
             शुभ मुहूर्त
           </p>
           <p className="text-maroon/60 max-w-xl mx-auto text-sm sm:text-base">
-            Join us for these beautiful celebrations as we begin our journey together
+            Join us for these beautiful celebrations as we begin our journey
+            together
           </p>
         </motion.div>
 
@@ -141,33 +186,41 @@ export function EventsSection() {
           <div className="relative flex items-center gap-1 sm:gap-2">
             {/* Connecting line */}
             <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-gold/20 -translate-y-1/2 hidden sm:block" />
-            
+
             {events.map((event) => (
               <motion.button
                 key={event.id}
                 onClick={() => setActiveEvent(event.id)}
-                className="relative z-10 cursor-pointer group"
+                className="relative z-10 group"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <div className={`
+                <div
+                  className={`
                   flex flex-col items-center px-3 sm:px-5 py-2 sm:py-3 rounded-xl transition-all duration-300
-                  ${activeEvent === event.id 
-                    ? `bg-gradient-to-br ${event.bgGradient} shadow-lg border-2 ${event.borderColor}` 
-                    : 'bg-white/50 border border-gold/20 hover:bg-ivory/80'}
-                `}>
+                  ${
+                    activeEvent === event.id
+                      ? `bg-gradient-to-br ${event.bgGradient} shadow-lg border-2 ${event.borderColor}`
+                      : "bg-white/50 border border-gold/20 hover:bg-ivory/80"
+                  }
+                `}
+                >
                   <span className="text-lg sm:text-2xl mb-1">{event.icon}</span>
-                  <span className={`text-[10px] sm:text-xs font-semibold transition-colors ${
-                    activeEvent === event.id ? event.accentColor : 'text-maroon/70'
-                  }`}>
-                    {event.name.split(' ')[0]}
+                  <span
+                    className={`text-[10px] sm:text-xs font-semibold transition-colors ${
+                      activeEvent === event.id
+                        ? event.accentColor
+                        : "text-maroon/70"
+                    }`}
+                  >
+                    {event.name.split(" ")[0]}
                   </span>
                 </div>
                 {activeEvent === event.id && (
                   <motion.div
                     className={`absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-gradient-to-r ${event.gradient}`}
                     layoutId="activeIndicator"
-                    transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
                   />
                 )}
               </motion.button>
@@ -197,17 +250,23 @@ export function EventsSection() {
           transition={{ duration: 0.6, delay: 0.4 }}
         >
           {/* Header */}
-          <div className={`p-5 sm:p-6 bg-gradient-to-r ${activeEventData.bgGradient} border-b border-gold/10`}>
+          <div
+            className={`p-5 sm:p-6 bg-gradient-to-r ${activeEventData.bgGradient} border-b border-gold/10`}
+          >
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div className="flex items-start gap-4">
-                <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${activeEventData.gradient} flex items-center justify-center text-2xl shadow-lg`}>
+                <div
+                  className={`w-12 h-12 rounded-xl bg-gradient-to-br ${activeEventData.gradient} flex items-center justify-center text-2xl shadow-lg`}
+                >
                   {activeEventData.icon}
                 </div>
                 <div>
                   <h3 className="font-semibold text-maroon text-lg sm:text-xl flex items-center gap-2">
                     {activeEventData.name}
                   </h3>
-                  <p className="font-[var(--font-devanagari)] text-maroon/50 text-sm">{activeEventData.nepaliName}</p>
+                  <p className="font-[var(--font-devanagari)] text-maroon/50 text-sm">
+                    {activeEventData.nepaliName}
+                  </p>
                   <div className="flex items-center gap-3 mt-1 text-sm text-maroon/70">
                     <span className="flex items-center gap-1">
                       <MapPin className="w-3.5 h-3.5 text-gold" />
@@ -217,7 +276,7 @@ export function EventsSection() {
                 </div>
               </div>
               <motion.a
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(activeEventData.venue + ', ' + activeEventData.address)}`}
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(activeEventData.venue + ", " + activeEventData.address)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`flex items-center justify-center gap-2 px-5 py-2.5 bg-gradient-to-r ${activeEventData.gradient} text-white rounded-full text-sm font-medium shadow-md hover:shadow-lg transition-all cursor-pointer`}
@@ -229,7 +288,7 @@ export function EventsSection() {
               </motion.a>
             </div>
           </div>
-          
+
           {/* Map */}
           <div className="relative h-56 sm:h-72 bg-cream">
             <iframe
@@ -246,32 +305,32 @@ export function EventsSection() {
         </motion.div>
       </div>
     </section>
-  )
+  );
 }
 
 interface EventCardProps {
-  event: (typeof events)[number]
-  index: number
-  isActive: boolean
-  onClick: () => void
+  event: (typeof events)[number];
+  index: number;
+  isActive: boolean;
+  onClick: () => void;
 }
 
 function EventCard({ event, index, isActive, onClick }: EventCardProps) {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-50px' })
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
 
   const addToCalendar = () => {
-    const startDate = new Date(event.date + ' ' + event.time)
-    const endDate = new Date(startDate.getTime() + 3 * 60 * 60 * 1000)
-    
+    const startDate = new Date(event.date + " " + event.time);
+    const endDate = new Date(startDate.getTime() + 3 * 60 * 60 * 1000);
+
     const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
-      `${event.name} - Smriti & Asbin's Wedding`
-    )}&dates=${startDate.toISOString().replace(/[-:]/g, '').replace('.000', '')}/${endDate.toISOString().replace(/[-:]/g, '').replace('.000', '')}&details=${encodeURIComponent(
-      event.description
-    )}&location=${encodeURIComponent(event.venue + ', ' + event.address)}`
-    
-    window.open(googleCalendarUrl, '_blank')
-  }
+      `${event.name} - Smriti & Asbin's Wedding`,
+    )}&dates=${startDate.toISOString().replace(/[-:]/g, "").replace(".000", "")}/${endDate.toISOString().replace(/[-:]/g, "").replace(".000", "")}&details=${encodeURIComponent(
+      event.description,
+    )}&location=${encodeURIComponent(event.venue + ", " + event.address)}`;
+
+    window.open(googleCalendarUrl, "_blank");
+  };
 
   return (
     <motion.div
@@ -284,30 +343,44 @@ function EventCard({ event, index, isActive, onClick }: EventCardProps) {
     >
       <motion.div
         className={`relative h-full min-h-[320px] bg-white rounded-2xl overflow-hidden shadow-md transition-all duration-300 border-2 ${
-          isActive 
-            ? `${event.borderColor} shadow-xl` 
-            : 'border-transparent hover:shadow-lg hover:border-gold/20'
+          isActive
+            ? `${event.borderColor} shadow-xl`
+            : "border-transparent hover:shadow-lg hover:border-gold/20"
         }`}
         whileHover={{ y: -4 }}
       >
         {/* Top gradient bar - thicker when selected */}
-        <div className={`h-1.5 ${isActive ? 'h-2' : 'h-1.5'} bg-gradient-to-r ${event.gradient} transition-all duration-300`} />
+        <div
+          className={`h-1.5 ${isActive ? "h-2" : "h-1.5"} bg-gradient-to-r ${event.gradient} transition-all duration-300`}
+        />
 
         {/* Gradient background overlay when selected */}
         {isActive && (
-          <div className={`absolute inset-0 bg-gradient-to-br ${event.bgGradient} opacity-40 pointer-events-none`} />
+          <div
+            className={`absolute inset-0 bg-gradient-to-br ${event.bgGradient} opacity-40 pointer-events-none`}
+          />
         )}
 
         <div className="relative p-5 sm:p-6">
           {/* Header */}
           <div className="flex items-start justify-between mb-4">
             <div className="flex items-start gap-3">
-              <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${isActive ? event.gradient : event.bgGradient} flex items-center justify-center text-2xl sm:text-3xl border ${event.borderColor} shadow-sm`}>
+              <div
+                className={`w-14 h-14 rounded-xl bg-gradient-to-br ${isActive ? event.gradient : event.bgGradient} flex items-center justify-center text-2xl sm:text-3xl border ${event.borderColor} shadow-sm`}
+              >
                 {event.icon}
               </div>
               <div>
-                <h3 className={`font-semibold text-base sm:text-lg ${isActive ? event.accentColor : 'text-maroon'}`}>{event.name}</h3>
-                <p className={`font-[var(--font-devanagari)] text-sm ${event.accentColor}`}>{event.nepaliName}</p>
+                <h3
+                  className={`font-semibold text-base sm:text-lg ${isActive ? event.accentColor : "text-maroon"}`}
+                >
+                  {event.name}
+                </h3>
+                <p
+                  className={`font-[var(--font-devanagari)] text-sm ${event.accentColor}`}
+                >
+                  {event.nepaliName}
+                </p>
               </div>
             </div>
           </div>
@@ -315,25 +388,33 @@ function EventCard({ event, index, isActive, onClick }: EventCardProps) {
           {/* Event details grid - always visible */}
           <div className="grid grid-cols-2 gap-3 mb-4">
             <div className="flex items-center gap-2 text-sm text-maroon/80">
-              <div className={`w-8 h-8 rounded-lg ${isActive ? 'bg-white/80' : 'bg-cream'} flex items-center justify-center flex-shrink-0`}>
+              <div
+                className={`w-8 h-8 rounded-lg ${isActive ? "bg-white/80" : "bg-cream"} flex items-center justify-center flex-shrink-0`}
+              >
                 <Calendar className="w-4 h-4 text-gold" />
               </div>
               <span className="font-medium">{event.date}</span>
             </div>
             <div className="flex items-center gap-2 text-sm text-maroon/80">
-              <div className={`w-8 h-8 rounded-lg ${isActive ? 'bg-white/80' : 'bg-cream'} flex items-center justify-center flex-shrink-0`}>
+              <div
+                className={`w-8 h-8 rounded-lg ${isActive ? "bg-white/80" : "bg-cream"} flex items-center justify-center flex-shrink-0`}
+              >
                 <Clock className="w-4 h-4 text-gold" />
               </div>
               <span className="font-medium">{event.time}</span>
             </div>
             <div className="flex items-center gap-2 text-sm text-maroon/80 col-span-2">
-              <div className={`w-8 h-8 rounded-lg ${isActive ? 'bg-white/80' : 'bg-cream'} flex items-center justify-center flex-shrink-0`}>
+              <div
+                className={`w-8 h-8 rounded-lg ${isActive ? "bg-white/80" : "bg-cream"} flex items-center justify-center flex-shrink-0`}
+              >
                 <MapPin className="w-4 h-4 text-gold" />
               </div>
               <span className="font-medium truncate">{event.venue}</span>
             </div>
             <div className="flex items-center gap-2 text-sm text-maroon/80 col-span-2">
-              <div className={`w-8 h-8 rounded-lg ${isActive ? 'bg-white/80' : 'bg-cream'} flex items-center justify-center flex-shrink-0`}>
+              <div
+                className={`w-8 h-8 rounded-lg ${isActive ? "bg-white/80" : "bg-cream"} flex items-center justify-center flex-shrink-0`}
+              >
                 <Shirt className="w-4 h-4 text-gold" />
               </div>
               <span className="font-medium truncate">{event.dressCode}</span>
@@ -341,7 +422,9 @@ function EventCard({ event, index, isActive, onClick }: EventCardProps) {
           </div>
 
           {/* Description - always visible */}
-          <p className={`text-sm leading-relaxed mb-4 ${isActive ? 'text-maroon/80' : 'text-maroon/60'}`}>
+          <p
+            className={`text-sm leading-relaxed mb-4 ${isActive ? "text-maroon/80" : "text-maroon/60"}`}
+          >
             {event.description}
           </p>
 
@@ -349,8 +432,8 @@ function EventCard({ event, index, isActive, onClick }: EventCardProps) {
           <div className="flex gap-2 sm:gap-3">
             <motion.button
               onClick={(e) => {
-                e.stopPropagation()
-                addToCalendar()
+                e.stopPropagation();
+                addToCalendar();
               }}
               className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 bg-gradient-to-r ${event.gradient} text-white rounded-xl text-xs sm:text-sm font-medium shadow-md hover:shadow-lg transition-all cursor-pointer`}
               whileHover={{ scale: 1.02 }}
@@ -362,15 +445,15 @@ function EventCard({ event, index, isActive, onClick }: EventCardProps) {
             </motion.button>
             <motion.button
               onClick={(e) => {
-                e.stopPropagation()
+                e.stopPropagation();
                 window.open(
                   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                    event.venue + ', ' + event.address
+                    event.venue + ", " + event.address,
                   )}`,
-                  '_blank'
-                )
+                  "_blank",
+                );
               }}
-              className={`flex items-center justify-center gap-1.5 px-4 py-2.5 border-2 ${event.borderColor} ${event.accentColor} rounded-xl text-xs sm:text-sm font-medium ${isActive ? 'bg-white/80' : 'bg-white'} hover:bg-cream/50 transition-all cursor-pointer`}
+              className={`flex items-center justify-center gap-1.5 px-4 py-2.5 border-2 ${event.borderColor} ${event.accentColor} rounded-xl text-xs sm:text-sm font-medium ${isActive ? "bg-white/80" : "bg-white"} hover:bg-cream/50 transition-all cursor-pointer`}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
@@ -381,5 +464,5 @@ function EventCard({ event, index, isActive, onClick }: EventCardProps) {
         </div>
       </motion.div>
     </motion.div>
-  )
+  );
 }

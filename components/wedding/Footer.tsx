@@ -1,11 +1,11 @@
-'use client'
+"use client";
 
-import { motion } from 'framer-motion'
-import { Heart } from 'lucide-react'
-import { WeddingLogo } from './WeddingLogo'
+import { motion } from "framer-motion";
+import { Heart } from "lucide-react";
+import { WeddingLogo } from "./WeddingLogo";
 
 export function Footer() {
-  const currentYear = new Date().getFullYear()
+  const currentYear = new Date().getFullYear();
 
   return (
     <footer className="bg-maroon py-16 relative overflow-hidden">
@@ -54,7 +54,7 @@ export function Footer() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          शुभ विवाह | सात फेरा, एक जीवन
+          प्रेम र साथको नयाँ यात्रा
         </motion.p>
 
         {/* Divider */}
@@ -83,11 +83,13 @@ export function Footer() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.5 }}
         >
-          Made with <Heart className="w-3 h-3 inline text-maroon-light fill-maroon-light" /> for our special day
+          Made with{" "}
+          <Heart className="w-3 h-3 inline text-maroon-light fill-maroon-light" />{" "}
+          for our special day
           <br />
           &copy; {currentYear} Smriti & Asbin
         </motion.p>
       </div>
     </footer>
-  )
+  );
 }
