@@ -1,62 +1,76 @@
-'use client'
+"use client";
 
-import { motion, AnimatePresence } from 'framer-motion'
-import { useState } from 'react'
-import { Heart, Send, Check, Sparkles, User, Users, Utensils, MessageSquare } from 'lucide-react'
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import {
+  Heart,
+  Send,
+  Check,
+  Sparkles,
+  User,
+  Users,
+  Utensils,
+  MessageSquare,
+} from "lucide-react";
 
 interface FormData {
-  name: string
-  guests: string
-  attending: 'yes' | 'no' | ''
-  meal: string
-  message: string
+  name: string;
+  guests: string;
+  attending: "yes" | "no" | "";
+  meal: string;
+  message: string;
 }
 
 export function RSVPSection() {
   const [formData, setFormData] = useState<FormData>({
-    name: '',
-    guests: '1',
-    attending: '',
-    meal: '',
-    message: '',
-  })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSubmitted, setIsSubmitted] = useState(false)
+    name: "",
+    guests: "1",
+    attending: "",
+    meal: "",
+    message: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
+    e.preventDefault();
+    setIsSubmitting(true);
 
     // Create mailto link to send RSVP
-    const subject = encodeURIComponent(`Wedding RSVP: ${formData.name}`)
+    const subject = encodeURIComponent(`Wedding RSVP: ${formData.name}`);
     const body = encodeURIComponent(
       `RSVP Details:\n\n` +
-      `Name: ${formData.name}\n` +
-      `Attending: ${formData.attending === 'yes' ? 'Yes, joyfully accepting!' : 'Regretfully declining'}\n` +
-      `${formData.attending === 'yes' ? `Number of Guests: ${formData.guests}\n` : ''}` +
-      `${formData.attending === 'yes' && formData.meal ? `Meal Preference: ${formData.meal}\n` : ''}` +
-      `${formData.message ? `\nMessage:\n${formData.message}` : ''}`
-    )
-    
+        `Name: ${formData.name}\n` +
+        `Attending: ${formData.attending === "yes" ? "Yes, joyfully accepting!" : "Regretfully declining"}\n` +
+        `${formData.attending === "yes" ? `Number of Guests: ${formData.guests}\n` : ""}` +
+        `${formData.attending === "yes" && formData.meal ? `Meal Preference: ${formData.meal}\n` : ""}` +
+        `${formData.message ? `\nMessage:\n${formData.message}` : ""}`,
+    );
+
     // Open mailto link
-    window.location.href = `mailto:ramthapa@proton.me?subject=${subject}&body=${body}`
+    window.location.href = `mailto:khatiwadasmriti757@gmail.com?subject=${subject}&body=${body}`;
 
     // Wait a moment then show success
-    await new Promise((resolve) => setTimeout(resolve, 1500))
+    await new Promise((resolve) => setTimeout(resolve, 1500));
 
-    setIsSubmitting(false)
-    setIsSubmitted(true)
-  }
+    setIsSubmitting(false);
+    setIsSubmitted(true);
+  };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
   ) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
-  }
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
   return (
-    <section id="rsvp" className="py-20 sm:py-32 bg-gradient-to-b from-cream to-ivory relative overflow-hidden">
+    <section
+      id="rsvp"
+      className="py-20 sm:py-32 bg-gradient-to-b from-cream to-ivory relative overflow-hidden"
+    >
       {/* Background decorations */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-maroon/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
@@ -70,12 +84,15 @@ export function RSVPSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <p className="font-[var(--font-heading)] text-gold text-sm tracking-[0.3em] uppercase mb-4">Be Our Guest</p>
+          <p className="font-[var(--font-heading)] text-gold text-sm tracking-[0.3em] uppercase mb-4">
+            Be Our Guest
+          </p>
           <h2 className="font-[var(--font-display)] text-5xl sm:text-7xl text-maroon mb-4">
             RSVP
           </h2>
           <p className="text-maroon/60 max-w-lg mx-auto">
-            We would be honored by your presence. Please let us know if you can join us in our celebration.
+            We would be honored by your presence. Please let us know if you can
+            join us in our celebration.
           </p>
         </motion.div>
 
@@ -126,15 +143,15 @@ export function RSVPSection() {
                     </label>
                     <div className="flex gap-4">
                       {[
-                        { value: 'yes', label: 'Joyfully Accept' },
-                        { value: 'no', label: 'Regretfully Decline' },
+                        { value: "yes", label: "Joyfully Accept" },
+                        { value: "no", label: "Regretfully Decline" },
                       ].map((option) => (
                         <motion.label
                           key={option.value}
                           className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl cursor-pointer border-2 transition-all ${
                             formData.attending === option.value
-                              ? 'bg-maroon text-ivory border-maroon'
-                              : 'bg-cream text-maroon border-gold/20 hover:border-gold/40'
+                              ? "bg-maroon text-ivory border-maroon"
+                              : "bg-cream text-maroon border-gold/20 hover:border-gold/40"
                           }`}
                           whileHover={{ scale: 1.02 }}
                           whileTap={{ scale: 0.98 }}
@@ -164,10 +181,10 @@ export function RSVPSection() {
 
                   {/* Conditional fields */}
                   <AnimatePresence>
-                    {formData.attending === 'yes' && (
+                    {formData.attending === "yes" && (
                       <motion.div
                         initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
+                        animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
                         className="space-y-6 overflow-hidden"
                       >
@@ -185,7 +202,7 @@ export function RSVPSection() {
                           >
                             {[1, 2, 3, 4, 5].map((num) => (
                               <option key={num} value={num}>
-                                {num} {num === 1 ? 'Guest' : 'Guests'}
+                                {num} {num === 1 ? "Guest" : "Guests"}
                               </option>
                             ))}
                           </select>
@@ -198,30 +215,33 @@ export function RSVPSection() {
                             Meal Preference
                           </label>
                           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                            {['Vegetarian', 'Non-Vegetarian', 'Vegan', 'No Preference'].map(
-                              (meal) => (
-                                <motion.label
-                                  key={meal}
-                                  className={`flex items-center justify-center px-3 py-2 rounded-lg cursor-pointer border text-sm transition-all ${
-                                    formData.meal === meal
-                                      ? 'bg-gold text-maroon border-gold'
-                                      : 'bg-cream text-maroon border-gold/20 hover:border-gold/40'
-                                  }`}
-                                  whileHover={{ scale: 1.02 }}
-                                  whileTap={{ scale: 0.98 }}
-                                >
-                                  <input
-                                    type="radio"
-                                    name="meal"
-                                    value={meal}
-                                    checked={formData.meal === meal}
-                                    onChange={handleChange}
-                                    className="sr-only"
-                                  />
-                                  {meal}
-                                </motion.label>
-                              )
-                            )}
+                            {[
+                              "Vegetarian",
+                              "Non-Vegetarian",
+                              "Vegan",
+                              "No Preference",
+                            ].map((meal) => (
+                              <motion.label
+                                key={meal}
+                                className={`flex items-center justify-center px-3 py-2 rounded-lg cursor-pointer border text-sm transition-all ${
+                                  formData.meal === meal
+                                    ? "bg-gold text-maroon border-gold"
+                                    : "bg-cream text-maroon border-gold/20 hover:border-gold/40"
+                                }`}
+                                whileHover={{ scale: 1.02 }}
+                                whileTap={{ scale: 0.98 }}
+                              >
+                                <input
+                                  type="radio"
+                                  name="meal"
+                                  value={meal}
+                                  checked={formData.meal === meal}
+                                  onChange={handleChange}
+                                  className="sr-only"
+                                />
+                                {meal}
+                              </motion.label>
+                            ))}
                           </div>
                         </div>
                       </motion.div>
@@ -247,7 +267,9 @@ export function RSVPSection() {
                   {/* Submit button */}
                   <motion.button
                     type="submit"
-                    disabled={isSubmitting || !formData.name || !formData.attending}
+                    disabled={
+                      isSubmitting || !formData.name || !formData.attending
+                    }
                     className="w-full py-4 bg-gradient-to-r from-maroon via-maroon-light to-maroon text-ivory font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
@@ -256,7 +278,11 @@ export function RSVPSection() {
                       <>
                         <motion.div
                           animate={{ rotate: 360 }}
-                          transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+                          transition={{
+                            duration: 1,
+                            repeat: Infinity,
+                            ease: "linear",
+                          }}
                         >
                           <Sparkles className="w-5 h-5" />
                         </motion.div>
@@ -282,7 +308,7 @@ export function RSVPSection() {
         </motion.div>
       </div>
     </section>
-  )
+  );
 }
 
 function SuccessState() {
@@ -297,7 +323,7 @@ function SuccessState() {
         className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-maroon to-maroon-light flex items-center justify-center"
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
-        transition={{ type: 'spring', stiffness: 200, damping: 15, delay: 0.2 }}
+        transition={{ type: "spring", stiffness: 200, damping: 15, delay: 0.2 }}
       >
         <Check className="w-10 h-10 text-ivory" />
       </motion.div>
@@ -317,7 +343,9 @@ function SuccessState() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
       >
-        Your email client should open with your RSVP details. Please send the email to complete your response. We are so grateful and excited to celebrate this special day with you!
+        Your email client should open with your RSVP details. Please send the
+        email to complete your response. We are so grateful and excited to
+        celebrate this special day with you!
       </motion.p>
 
       <motion.div
@@ -331,5 +359,5 @@ function SuccessState() {
         <Heart className="w-5 h-5 fill-gold" />
       </motion.div>
     </motion.div>
-  )
+  );
 }
